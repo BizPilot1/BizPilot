@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BizPilot helps small businesses manage sales, inventory, customers, expenses and more in one place.">
+  <title>BizPilot | Run Your Business Smarter</title>
+
+  <style>
+    :root {
+      --navy: #10243b;
+      --blue: #1769aa;
+      --green: #16a36a;
+      --light: #f4f8fb;
+      --text: #26384a;
+      --muted: #718096;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 15px rgba(0,0,0,.05);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 21px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-primary:hover { background: #108657; }
+
+    .btn-outline {
+      border: 1px solid #dce4eb;
+      color: var(--navy);
+      background: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 27px;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #10243b, #173e5d);
+      color: white;
+      padding: 95px 0 85px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: #7be0b0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span { color: #61d9a2; }
+
+    .hero p {
+      color: #d0dce7;
+      font-size: 17px;
+      max-width: 510px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .hero .btn-outline {
+      background: transparent;
+      color: white;
+      border-color: #71869a;
+    }
+
+    .hero-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: #b7c8d6;
+    }
+
+    .dashboard-preview {
+      background: white;
+      border-radius: 15px;
+      padding: 23px;
+      color: var(--text);
+      box-shadow: 0 25px 65px rgba(0,0,0,.25);
+      transform: rotate(1deg);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    .demo-tag {
+      background: #e8f8f0;
+      color: #128451;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #f4f7fa;
+      border-radius: 9px;
+      padding: 16px;
+    }
+
+    .stat small {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--navy);
+      font-size: 23px;
+      margin-top: 5px;
+    }
+
+    .positive {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .preview-bottom {
+      background: #f4f7fa;
+      padding: 15px;
+      border-radius: 9px;
+      margin-top: 13px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    .bar {
+      height: 8px;
+      background: #dce8ed;
+      border-radius: 10px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 10px;
+    }
+
+    section { padding: 80px 0; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading small {
+      color: var(--green);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: 35px;
+      line-height: 1.2;
+      margin: 10px 0 14px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      border: 1px solid #e7edf2;
+      padding: 25px;
+      border-radius: 12px;
+      background: white;
+      transition: .2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(20,50,70,.08);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #e9f8f1;
+      color: var(--green);
+      border-radius: 12px;
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      color: var(--navy);
+      margin-bottom: 9px;
+      font-size: 18px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .industries { background: var(--light); }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .industry {
+      background: white;
+      padding: 22px 15px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #e9eef2;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .industry span {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 7px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .step { text-align: center; padding: 20px; }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--navy);
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin: 0 auto 18px;
+    }
+
+    .step h3 { color: var(--navy); margin-bottom: 9px; }
+    .step p { color: var(--muted); font-size: 14px; }
+
+    .pricing { background: var(--light); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: white;
+      border: 1px solid #e3eaf0;
+      padding: 25px 20px;
+      border-radius: 12px;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--green);
+      box-shadow: 0 10px 30px rgba(22,163,106,.10);
+    }
+
+    .price-card h3 { color: var(--navy); }
+
+    .price {
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 14px 0;
+    }
+
+    .price small {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 20px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price-card li { margin: 10px 0; }
+
+    .price-card li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .price-card .btn { width: 100%; text-align: center; }
+
+    .faq-list {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid #e5ebf0;
+      padding: 19px 0;
+    }
+
+    .faq-list summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .faq-list p {
+      color: var(--muted);
+      padding-top: 12px;
+      font-size: 14px;
+    }
+
+    .cta {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .cta h2 { font-size: 34px; margin-bottom: 12px; }
+    .cta p { color: #c8d5e1; margin-bottom: 25px; }
+
+    footer {
+      background: #0a1929;
+      color: #c0cbd5;
+      padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 35px;
+      margin-bottom: 35px;
+    }
+
+    footer h3, footer h4 { color: white; margin-bottom: 14px; }
+    footer p, footer a { font-size: 13px; }
+    footer a { display: block; margin: 8px 0; }
+    footer a:hover { color: #70d9a5; }
+
+    .copyright {
+      border-top: 1px solid #29394a;
+      padding-top: 18px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        box-shadow: 0 10px 15px rgba(0,0,0,.08);
+      }
+
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-actions .btn-outline { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .dashboard-preview { max-width: 550px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 550px) {
+      .hero { padding: 65px 0; }
+      .feature-grid, .industry-grid, .steps,
+      .pricing-grid, .footer-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      .section-heading h2 { font-size: 29px; }
+      .hero h1 { letter-spacing: -1px; }
+      .nav-actions .btn-primary { padding: 10px 13px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">Biz<span>Pilot</span></a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#industries">Industries</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Log in</a>
+        <a href="signup.html" class="btn btn-primary">Get started</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="eyebrow">One platform. More control.</div>
+
+        <h1>Everything your business needs. <span>All in one place.</span></h1>
+
+        <p>
+          Manage sales, inventory, customers, expenses and business
+          performance with one simple platform. Spend less time
+          managing and more time growing.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="signup.html" class="btn btn-primary">Start for free →</a>
+          <a href="#features" class="btn btn-outline">Explore features</a>
+        </div>
+
+        <div class="hero-note">
+          Simple to use · Built for small businesses · Start with a free plan
+        </div>
+      </div>
+
+      <div class="dashboard-preview">
+        <div class="preview-top">
+          <span>Business Overview</span>
+          <span class="demo-tag">SAMPLE DEMO</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <small>Total Sales</small>
+            <strong>₦845,000</strong>
+            <span class="positive">↑ Sample figure</span>
+          </div>
+
+          <div class="stat">
+            <small>Orders</small>
+            <strong>128</strong>
+            <span class="positive">Sample data</span>
+          </div>
+
+          <div class="stat">
+            <small>Products</small>
+            <strong>246</strong>
+            <span class="positive">Inventory items</span>
+          </div>
+
+          <div class="stat">
+            <small>Customers</small>
+            <strong>86</strong>
+            <span class="positive">Customer records</span>
+          </div>
+        </div>
+
+        <div class="preview-bottom">
+          <strong>Business performance</strong>
+          <div class="bar-row">
+            <span>Sales</span>
+            <div class="bar"><span style="width:85%"></span></div>
+          </div>
+          <div class="bar-row">
+            <span>Orders</span>
+            <div class="bar"><span style="width:65%"></span></div>
+          </div>
+          <div class="bar-row">
+            <span>Customers</span>
+            <div class="bar"><span style="width:75%"></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-heading">
+        <small>Powerful tools</small>
+        <h2>Run your business from one dashboard</h2>
+        <p>Everything you need to stay organised, understand your numbers and make better decisions.</p>
+      </div>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Business Dashboard</h3>
+          <p>See your important business figures and performance in one convenient place.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h3>Inventory Management</h3>
+          <p>Track products, stock levels and inventory movements with less manual work.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Sales Management</h3>
+          <p>Record sales, monitor orders and keep track of your business income.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Customer Management</h3>
+          <p>Keep customer records organised and build stronger customer relationships.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🧾</div>
+          <h3>Invoices & Receipts</h3>
+          <p>Create professional invoices and receipts for your customers.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Reports & Expenses</h3>
+          <p>Understand business expenses, revenue and performance through reports.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="industries" id="industries">
+    <div class="container">
+      <div class="section-heading">
+        <small>Who we serve</small>
+        <h2>Built for different kinds of businesses</h2>
+        <p>Whether you sell products or provide services, BizPilot is designed to help you stay organised.</p>
+      </div>
+
+      <div class="industry-grid">
+        <div class="industry"><span>🛍️</span>Retail Shops</div>
+        <div class="industry"><span>📦</span>Wholesalers</div>
+        <div class="industry"><span>🍽️</span>Restaurants</div>
+        <div class="industry"><span>💇</span>Salons</div>
+        <div class="industry"><span>👗</span>Fashion Stores</div>
+        <div class="industry"><span>🛒</span>Online Stores</div>
+        <div class="industry"><span>🛠️</span>Service Providers</div>
+        <div class="industry"><span>🏢</span>Other Businesses</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-heading">
+        <small>Getting started</small>
+        <h2>Three simple steps</h2>
+        <p>Getting your business organised shouldn't be complicated.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Create your account</h3>
+          <p>Sign up and enter your business information.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Set up your business</h3>
+          <p>Add products, services, customers and other business records.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Manage and grow</h3>
+          <p>Track your activities and use your business reports to make decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-heading">
+        <small>Simple pricing</small>
+        <h2>A plan for every stage of business</h2>
+        <p>These are our proposed introductory prices. Plans and features may change before launch.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="price">₦0 <small>/ month</small></div>
+          <p>For getting started.</p>
+          <ul>
+            <li>Business dashboard</li>
+            <li>Basic sales records</li>
+            <li>Basic customer records</li>
+            <li>Limited business tools</li>
+          </ul>
+          <a href="signup.html" class="btn btn-outline">Get started</a>
+        </div>
+
+        <div class="price-card">
+          <h3>Starter</h3>
+          <div class="price">₦3,000 <small>/ month</small></div>
+          <p>For growing businesses.</p>
+          <ul>
+            <li>Sales management</li>
+            <li>Inventory tracking</li>
+            <li>Customer management</li>
+            <li>Basic reports</li>
+          </ul>
+          <a href="signup.html" class="btn btn-outline">Choose Starter</a>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Business</h3>
+          <div class="price">₦7,500 <small>/ month</small></div>
+          <p>For established businesses.</p>
+          <ul>
+            <li>Everything in Starter</li>
+            <li>Advanced reports</li>
+            <li>Invoices and receipts</li>
+            <li>More business tools</li>
+          </ul>
+          <a href="signup.html" class="btn btn-primary">Choose Business</a>
+        </div>
+
+        <div class="price-card">
+          <h3>Premium</h3>
+          <div class="price">₦15,000 <small>/ month</small></div>
+          <p>For larger operations.</p>
+          <ul>
+            <li>Everything in Business</li>
+            <li>Staff management</li>
+            <li>Advanced business tools</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="signup.html" class="btn btn-outline">Choose Premium</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <small>Frequently asked questions</small>
+        <h2>Questions about BizPilot?</h2>
+      </div>
+
+      <div class="faq-list">
+        <details>
+          <summary>What is BizPilot?</summary>
+          <p>BizPilot is a planned business management platform designed to help small businesses organise sales, inventory, customers, expenses and other operations.</p>
+        </details>
+
+        <details>
+          <summary>Can different types of businesses use it?</summary>
+          <p>Yes. Our goal is to support retail shops, wholesalers, restaurants, salons, online stores, service providers and other small businesses.</p>
+        </details>
+
+        <details>
+          <summary>Can I start for free?</summary>
+          <p>We plan to offer a free plan with basic business management features.</p>
+        </details>
+
+        <details>
+          <summary>Can I manage my business on my phone?</summary>
+          <p>The website is being designed to work on phones, tablets and computers.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="container">
+      <h2>Take control of your business.</h2>
+      <p>Bring your business activities together with BizPilot.</p>
+      <a href="signup.html" class="btn btn-primary">Get started for free →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <h3>Biz<span style="color:#61d9a2">Pilot</span></h3>
+        <p>Your business. Your numbers. Your control.</p>
+        <p style="margin-top:12px">A business management platform in development.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <a href="#features">Features</a>
+        <a href="#industries">Industries</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+
+      <div>
+        <h4>Account</h4>
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Create account</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> BizPilot. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", function () {
+    navLinks.classList.toggle("open");
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+      navLinks.classList.remove("open");
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
