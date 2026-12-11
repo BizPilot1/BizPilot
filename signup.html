@@ -220,25 +220,15 @@
 
       <div class="form-group">
         <label for="fullName">Full name</label>
-        <input
-          type="text"
-          id="fullName"
-          name="fullName"
+        <input type="text" id="fullName" name="fullName"
           placeholder="Enter your full name"
-          autocomplete="name"
-          required
-        >
+          autocomplete="name" required>
       </div>
 
       <div class="form-group">
         <label for="businessName">Business name</label>
-        <input
-          type="text"
-          id="businessName"
-          name="businessName"
-          placeholder="Enter your business name"
-          required
-        >
+        <input type="text" id="businessName" name="businessName"
+          placeholder="Enter your business name" required>
       </div>
 
       <div class="form-group">
@@ -258,40 +248,24 @@
 
       <div class="form-group">
         <label for="email">Email address</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
+        <input type="email" id="email" name="email"
           placeholder="you@example.com"
-          autocomplete="email"
-          required
-        >
+          autocomplete="email" required>
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
+        <input type="password" id="password" name="password"
           placeholder="Create a password (at least 8 characters)"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        >
+          minlength="8" autocomplete="new-password" required>
       </div>
 
       <div class="form-group">
         <label for="confirmPassword">Confirm password</label>
-        <input
-          type="password"
-          id="confirmPassword"
+        <input type="password" id="confirmPassword"
           name="confirmPassword"
           placeholder="Enter your password again"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        >
+          minlength="8" autocomplete="new-password" required>
       </div>
 
       <button type="submit" class="submit-btn" id="submitBtn">
@@ -325,6 +299,8 @@
 
   const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_xIbWF1kL_lwGbON3lKXFPw_7kDO1bcb";
+
+  const SITE_URL = "https://bizpilot-6br.pages.dev";
 
   const supabase = createClient(
     SUPABASE_URL,
@@ -395,11 +371,11 @@
     setLoading(true);
 
     try {
-      // Create the Supabase authentication account.
       const { data, error } = await supabase.auth.signUp({
         email: email,
         password: password,
         options: {
+          emailRedirectTo: SITE_URL + "/login.html",
           data: {
             full_name: fullName,
             business_name: businessName,
@@ -418,8 +394,6 @@
         );
       }
 
-      // Keep business details temporarily so the login
-      // process can complete setup if email confirmation is required.
       const pendingBusiness = {
         name: businessName,
         type: businessType,
@@ -438,8 +412,6 @@
         );
       }
 
-      // If Supabase immediately provides a session,
-      // create the business record now.
       if (data.session) {
         const { error: businessError } = await supabase
           .from("businesses")
@@ -471,10 +443,8 @@
         return;
       }
 
-      // If email confirmation is enabled, the session
-      // will be created after the user confirms their email.
       showMessage(
-        "Your account has been created. Please check your email and confirm your address. After confirmation, log in to continue setting up your business.",
+        "Your account has been created. Please check your email and confirm your address. After confirmation, you will return to BizPilot. Log in to continue setting up your business.",
         "success"
       );
 
