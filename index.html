@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BizPilot helps small businesses manage sales, inventory, customers, expenses and more in one place.">
-  <title>BizPilot | Run Your Business Smarter</title>
+  <meta name="description" content="BizPilot is building simple business management tools to help small businesses manage sales, inventory, customers and expenses.">
+  <meta name="theme-color" content="#10243b">
+  <title>BizPilot | Take Control of Your Business</title>
 
   <style>
     :root {
@@ -28,7 +29,7 @@
     body {
       font-family: Arial, Helvetica, sans-serif;
       color: var(--text);
-      background: var(--white);
+      background: white;
       line-height: 1.6;
     }
 
@@ -67,7 +68,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 27px;
+      gap: 25px;
       font-size: 14px;
       font-weight: 600;
     }
@@ -117,7 +118,6 @@
       background: linear-gradient(125deg, #10243b, #173e5d);
       color: white;
       padding: 95px 0 85px;
-      overflow: hidden;
     }
 
     .hero-grid {
@@ -170,89 +170,61 @@
       color: #b7c8d6;
     }
 
-    .dashboard-preview {
+    .hero-panel {
       background: white;
-      border-radius: 15px;
-      padding: 23px;
       color: var(--text);
+      border-radius: 15px;
+      padding: 27px;
       box-shadow: 0 25px 65px rgba(0,0,0,.25);
-      transform: rotate(1deg);
     }
 
-    .preview-top {
+    .panel-heading {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 22px;
-      font-weight: 700;
     }
 
-    .demo-tag {
-      background: #e8f8f0;
-      color: #128451;
-      border-radius: 20px;
-      padding: 4px 10px;
-      font-size: 10px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .stat {
-      background: #f4f7fa;
-      border-radius: 9px;
-      padding: 16px;
-    }
-
-    .stat small {
-      color: var(--muted);
-      display: block;
-      font-size: 12px;
-    }
-
-    .stat strong {
-      display: block;
+    .panel-heading h3 {
       color: var(--navy);
-      font-size: 23px;
-      margin-top: 5px;
+      font-size: 19px;
     }
 
-    .positive {
+    .panel-symbol {
+      background: #e9f8f1;
       color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 22px;
     }
 
-    .preview-bottom {
-      background: #f4f7fa;
-      padding: 15px;
-      border-radius: 9px;
-      margin-top: 13px;
-    }
-
-    .bar-row {
+    .panel-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 11px;
+      gap: 14px;
+      padding: 17px 0;
+      border-top: 1px solid #edf1f4;
     }
 
-    .bar {
-      height: 8px;
-      background: #dce8ed;
+    .panel-icon {
+      width: 43px;
+      height: 43px;
+      background: #f1f6fa;
       border-radius: 10px;
-      flex: 1;
-      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
     }
 
-    .bar span {
+    .panel-item strong {
       display: block;
-      height: 100%;
-      background: var(--green);
-      border-radius: 10px;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .panel-item small {
+      color: var(--muted);
+      font-size: 12px;
     }
 
     section { padding: 80px 0; }
@@ -374,7 +346,6 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      align-items: stretch;
     }
 
     .price-card {
@@ -392,7 +363,7 @@
     .price-card h3 { color: var(--navy); }
 
     .price {
-      font-size: 29px;
+      font-size: 27px;
       font-weight: 800;
       color: var(--navy);
       margin: 14px 0;
@@ -419,7 +390,10 @@
       font-weight: 800;
     }
 
-    .price-card .btn { width: 100%; text-align: center; }
+    .price-card .btn {
+      width: 100%;
+      text-align: center;
+    }
 
     .faq-list {
       max-width: 760px;
@@ -466,7 +440,11 @@
       margin-bottom: 35px;
     }
 
-    footer h3, footer h4 { color: white; margin-bottom: 14px; }
+    footer h3, footer h4 {
+      color: white;
+      margin-bottom: 14px;
+    }
+
     footer p, footer a { font-size: 13px; }
     footer a { display: block; margin: 8px 0; }
     footer a:hover { color: #70d9a5; }
@@ -496,7 +474,7 @@
       .menu-toggle { display: block; }
       .nav-actions .btn-outline { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
-      .dashboard-preview { max-width: 550px; }
+      .hero-panel { max-width: 550px; }
       .feature-grid { grid-template-columns: repeat(2, 1fr); }
       .pricing-grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -543,71 +521,69 @@
     <div class="container hero-grid">
 
       <div>
-        <div class="eyebrow">One platform. More control.</div>
+        <div class="eyebrow">Smarter business management</div>
 
         <h1>Everything your business needs. <span>All in one place.</span></h1>
 
         <p>
-          Manage sales, inventory, customers, expenses and business
-          performance with one simple platform. Spend less time
-          managing and more time growing.
+          Take control of your business operations with a platform
+          designed to bring sales, inventory, customers and expenses
+          together. Make better decisions and focus on growth.
         </p>
 
         <div class="hero-buttons">
-          <a href="signup.html" class="btn btn-primary">Start for free →</a>
+          <a href="signup.html" class="btn btn-primary">Get started →</a>
           <a href="#features" class="btn btn-outline">Explore features</a>
         </div>
 
         <div class="hero-note">
-          Simple to use · Built for small businesses · Start with a free plan
+          Designed for small businesses · Simple to use · Mobile friendly
         </div>
       </div>
 
-      <div class="dashboard-preview">
-        <div class="preview-top">
-          <span>Business Overview</span>
-          <span class="demo-tag">SAMPLE DEMO</span>
+      <div class="hero-panel">
+        <div class="panel-heading">
+          <h3>Your business, organised.</h3>
+          <span class="panel-symbol">✦</span>
         </div>
 
-        <div class="stats">
-          <div class="stat">
-            <small>Total Sales</small>
-            <strong>₦845,000</strong>
-            <span class="positive">↑ Sample figure</span>
-          </div>
-
-          <div class="stat">
-            <small>Orders</small>
-            <strong>128</strong>
-            <span class="positive">Sample data</span>
-          </div>
-
-          <div class="stat">
-            <small>Products</small>
-            <strong>246</strong>
-            <span class="positive">Inventory items</span>
-          </div>
-
-          <div class="stat">
-            <small>Customers</small>
-            <strong>86</strong>
-            <span class="positive">Customer records</span>
+        <div class="panel-item">
+          <div class="panel-icon">📊</div>
+          <div>
+            <strong>Business overview</strong>
+            <small>Keep your business activities organised.</small>
           </div>
         </div>
 
-        <div class="preview-bottom">
-          <strong>Business performance</strong>
-          <div class="bar-row">
-            <span>Sales</span>
-            <div class="bar"><span style="width:85%"></span></div>
+        <div class="panel-item">
+          <div class="panel-icon">💳</div>
+          <div>
+            <strong>Sales management</strong>
+            <small>Keep track of sales and orders.</small>
           </div>
-          <div class="bar-row">
-            <span>Orders</span>
-            <div class="bar"><span style="width:65%"></span></div>
+        </div>
+
+        <div class="panel-item">
+          <div class="panel-icon">📦</div>
+          <div>
+            <strong>Inventory management</strong>
+            <small>Organise products and stock records.</small>
           </div>
-          <div class="bar-row">
-            <span>Customers</span>
-            <div class="bar"><span style="width:75%"></span></div>
+        </div>
+
+        <div class="panel-item">
+          <div class="panel-icon">👥</div>
+          <div>
+            <strong>Customer management</strong>
+            <small>Keep customer information organised.</small>
+          </div>
+        </div>
+
+        <div class="panel-item">
+          <div class="panel-icon">📈</div>
+          <div>
+            <strong>Business reports</strong>
+            <small>Understand your business performance.</small>
           </div>
         </div>
       </div>
@@ -618,9 +594,9 @@
   <section id="features">
     <div class="container">
       <div class="section-heading">
-        <small>Powerful tools</small>
-        <h2>Run your business from one dashboard</h2>
-        <p>Everything you need to stay organised, understand your numbers and make better decisions.</p>
+        <small>Business tools</small>
+        <h2>Everything in one organised platform</h2>
+        <p>BizPilot is being developed to bring essential business management tools together in one place.</p>
       </div>
 
       <div class="feature-grid">
@@ -628,37 +604,37 @@
         <div class="feature-card">
           <div class="feature-icon">📊</div>
           <h3>Business Dashboard</h3>
-          <p>See your important business figures and performance in one convenient place.</p>
+          <p>A central place to review your business activities and performance.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">📦</div>
           <h3>Inventory Management</h3>
-          <p>Track products, stock levels and inventory movements with less manual work.</p>
+          <p>Organise products, monitor stock levels and record inventory movements.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">💳</div>
           <h3>Sales Management</h3>
-          <p>Record sales, monitor orders and keep track of your business income.</p>
+          <p>Keep sales records, organise orders and monitor business income.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">👥</div>
           <h3>Customer Management</h3>
-          <p>Keep customer records organised and build stronger customer relationships.</p>
+          <p>Maintain organised customer records and business relationships.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">🧾</div>
           <h3>Invoices & Receipts</h3>
-          <p>Create professional invoices and receipts for your customers.</p>
+          <p>Prepare professional invoices and receipts for your customers.</p>
         </div>
 
         <div class="feature-card">
           <div class="feature-icon">📈</div>
           <h3>Reports & Expenses</h3>
-          <p>Understand business expenses, revenue and performance through reports.</p>
+          <p>Organise expenses and understand your business finances.</p>
         </div>
 
       </div>
@@ -668,9 +644,9 @@
   <section class="industries" id="industries">
     <div class="container">
       <div class="section-heading">
-        <small>Who we serve</small>
-        <h2>Built for different kinds of businesses</h2>
-        <p>Whether you sell products or provide services, BizPilot is designed to help you stay organised.</p>
+        <small>Who BizPilot is for</small>
+        <h2>One platform for different businesses</h2>
+        <p>Designed with the needs of different small businesses in mind.</p>
       </div>
 
       <div class="industry-grid">
@@ -690,27 +666,27 @@
     <div class="container">
       <div class="section-heading">
         <small>Getting started</small>
-        <h2>Three simple steps</h2>
-        <p>Getting your business organised shouldn't be complicated.</p>
+        <h2>A simpler way to manage your business</h2>
+        <p>Our goal is to make business management easier and more organised.</p>
       </div>
 
       <div class="steps">
         <div class="step">
           <div class="step-number">1</div>
           <h3>Create your account</h3>
-          <p>Sign up and enter your business information.</p>
+          <p>Set up your account and provide your business information.</p>
         </div>
 
         <div class="step">
           <div class="step-number">2</div>
-          <h3>Set up your business</h3>
-          <p>Add products, services, customers and other business records.</p>
+          <h3>Organise your business</h3>
+          <p>Set up your business records, products, services and customers.</p>
         </div>
 
         <div class="step">
           <div class="step-number">3</div>
-          <h3>Manage and grow</h3>
-          <p>Track your activities and use your business reports to make decisions.</p>
+          <h3>Manage your operations</h3>
+          <p>Bring your business activities together as you grow.</p>
         </div>
       </div>
     </div>
@@ -719,9 +695,9 @@
   <section class="pricing" id="pricing">
     <div class="container">
       <div class="section-heading">
-        <small>Simple pricing</small>
-        <h2>A plan for every stage of business</h2>
-        <p>These are our proposed introductory prices. Plans and features may change before launch.</p>
+        <small>Subscription plans</small>
+        <h2>Flexible plans for growing businesses</h2>
+        <p>Choose a subscription level that suits your business needs.</p>
       </div>
 
       <div class="pricing-grid">
@@ -731,10 +707,9 @@
           <div class="price">₦0 <small>/ month</small></div>
           <p>For getting started.</p>
           <ul>
-            <li>Business dashboard</li>
-            <li>Basic sales records</li>
-            <li>Basic customer records</li>
-            <li>Limited business tools</li>
+            <li>Basic business tools</li>
+            <li>Business records</li>
+            <li>Basic customer management</li>
           </ul>
           <a href="signup.html" class="btn btn-outline">Get started</a>
         </div>
@@ -745,9 +720,9 @@
           <p>For growing businesses.</p>
           <ul>
             <li>Sales management</li>
-            <li>Inventory tracking</li>
-            <li>Customer management</li>
-            <li>Basic reports</li>
+            <li>Inventory tools</li>
+            <li>Customer records</li>
+            <li>Business reports</li>
           </ul>
           <a href="signup.html" class="btn btn-outline">Choose Starter</a>
         </div>
@@ -757,10 +732,10 @@
           <div class="price">₦7,500 <small>/ month</small></div>
           <p>For established businesses.</p>
           <ul>
-            <li>Everything in Starter</li>
+            <li>Business management tools</li>
             <li>Advanced reports</li>
             <li>Invoices and receipts</li>
-            <li>More business tools</li>
+            <li>Expanded business tools</li>
           </ul>
           <a href="signup.html" class="btn btn-primary">Choose Business</a>
         </div>
@@ -770,9 +745,9 @@
           <div class="price">₦15,000 <small>/ month</small></div>
           <p>For larger operations.</p>
           <ul>
-            <li>Everything in Business</li>
-            <li>Staff management</li>
             <li>Advanced business tools</li>
+            <li>Staff management</li>
+            <li>Business reporting</li>
             <li>Priority support</li>
           </ul>
           <a href="signup.html" class="btn btn-outline">Choose Premium</a>
@@ -790,34 +765,36 @@
       </div>
 
       <div class="faq-list">
+
         <details>
           <summary>What is BizPilot?</summary>
-          <p>BizPilot is a planned business management platform designed to help small businesses organise sales, inventory, customers, expenses and other operations.</p>
+          <p>BizPilot is a business management platform being developed to help small businesses organise sales, inventory, customers, expenses and other operations.</p>
         </details>
 
         <details>
-          <summary>Can different types of businesses use it?</summary>
-          <p>Yes. Our goal is to support retail shops, wholesalers, restaurants, salons, online stores, service providers and other small businesses.</p>
+          <summary>Which businesses is BizPilot designed for?</summary>
+          <p>BizPilot is being designed for retail shops, wholesalers, restaurants, salons, online stores, service providers and other small businesses.</p>
         </details>
 
         <details>
-          <summary>Can I start for free?</summary>
-          <p>We plan to offer a free plan with basic business management features.</p>
+          <summary>Will there be a free subscription?</summary>
+          <p>Our planned subscription structure includes a free option and paid plans for businesses that need additional tools.</p>
         </details>
 
         <details>
-          <summary>Can I manage my business on my phone?</summary>
-          <p>The website is being designed to work on phones, tablets and computers.</p>
+          <summary>Can I access BizPilot on my phone?</summary>
+          <p>The website is designed to adapt to mobile phones, tablets and desktop computers.</p>
         </details>
+
       </div>
     </div>
   </section>
 
   <section class="cta" id="contact">
     <div class="container">
-      <h2>Take control of your business.</h2>
-      <p>Bring your business activities together with BizPilot.</p>
-      <a href="signup.html" class="btn btn-primary">Get started for free →</a>
+      <h2>Build a more organised business.</h2>
+      <p>Discover a smarter approach to managing your business operations.</p>
+      <a href="signup.html" class="btn btn-primary">Get started →</a>
     </div>
   </section>
 
@@ -825,12 +802,13 @@
 
 <footer>
   <div class="container">
+
     <div class="footer-grid">
 
       <div>
         <h3>Biz<span style="color:#61d9a2">Pilot</span></h3>
         <p>Your business. Your numbers. Your control.</p>
-        <p style="margin-top:12px">A business management platform in development.</p>
+        <p style="margin-top:12px">Simplifying business management for small businesses.</p>
       </div>
 
       <div>
@@ -852,6 +830,7 @@
     <div class="copyright">
       © <span id="year"></span> BizPilot. All rights reserved.
     </div>
+
   </div>
 </footer>
 
@@ -859,7 +838,7 @@
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
-  menuToggle.addEventListener("click", function () {
+  menuToggle.addEventListener("click", function() {
     navLinks.classList.toggle("open");
   });
 
