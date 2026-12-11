@@ -507,8 +507,8 @@
       </div>
 
       <div class="nav-actions">
-        <a href="login.html" class="btn btn-outline">Log in</a>
-        <a href="signup.html" class="btn btn-primary">Get started</a>
+        <a href="login.html" class="btn btn-outline" data-auth-link>Log in</a>
+        <a href="signup.html" class="btn btn-primary" data-auth-link>Get started</a>
         <button class="menu-toggle" id="menuToggle"
           aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
@@ -533,7 +533,7 @@
         </p>
 
         <div class="hero-buttons">
-          <a href="signup.html" class="btn btn-primary">Get started →</a>
+          <a href="signup.html" class="btn btn-primary" data-auth-link>Get started →</a>
           <a href="#features" class="btn btn-outline">Explore features</a>
         </div>
 
@@ -712,7 +712,7 @@
             <li>Business records</li>
             <li>Basic customer management</li>
           </ul>
-          <a href="signup.html" class="btn btn-outline">Get started</a>
+          <a href="signup.html" class="btn btn-outline" data-auth-link>Get started</a>
         </div>
 
         <div class="price-card">
@@ -725,7 +725,7 @@
             <li>Customer records</li>
             <li>Business reports</li>
           </ul>
-          <a href="signup.html" class="btn btn-outline">Choose Starter</a>
+          <a href="signup.html" class="btn btn-outline" data-auth-link>Choose Starter</a>
         </div>
 
         <div class="price-card featured">
@@ -738,7 +738,7 @@
             <li>Invoices and receipts</li>
             <li>Expanded business tools</li>
           </ul>
-          <a href="signup.html" class="btn btn-primary">Choose Business</a>
+          <a href="signup.html" class="btn btn-primary" data-auth-link>Choose Business</a>
         </div>
 
         <div class="price-card">
@@ -751,7 +751,7 @@
             <li>Business reporting</li>
             <li>Priority support</li>
           </ul>
-          <a href="signup.html" class="btn btn-outline">Choose Premium</a>
+          <a href="signup.html" class="btn btn-outline" data-auth-link>Choose Premium</a>
         </div>
 
       </div>
@@ -795,7 +795,7 @@
     <div class="container">
       <h2>Build a more organised business.</h2>
       <p>Discover a smarter approach to managing your business operations.</p>
-      <a href="signup.html" class="btn btn-primary">Get started →</a>
+      <a href="signup.html" class="btn btn-primary" data-auth-link>Get started →</a>
     </div>
   </section>
 
@@ -821,8 +821,8 @@
 
       <div>
         <h4>Account</h4>
-        <a href="login.html">Log in</a>
-        <a href="signup.html">Create account</a>
+        <a href="login.html" data-auth-link>Log in</a>
+        <a href="signup.html" data-auth-link>Create account</a>
         <a href="pages/contact.html">Contact</a>
       </div>
 
@@ -835,17 +835,38 @@
   </div>
 </footer>
 
-<script>
+<!-- Supabase connection and homepage behaviour -->
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  // BizPilot Supabase project details
+  const SUPABASE_URL = "https://pihztognvxbfurkomkwe.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_xIbWF1kL_lwGbON3lKXFPw_7kDO1bcb";
+
+  // Initialise Supabase
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  // Make the client available to other scripts on this page if needed
+  window.bizPilotSupabase = supabase;
+
+  // Mobile navigation
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
   menuToggle.addEventListener("click", function() {
     const isOpen = navLinks.classList.toggle("open");
+
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute(
       "aria-label",
       isOpen ? "Close menu" : "Open menu"
     );
+
     menuToggle.textContent = isOpen ? "×" : "☰";
   });
 
@@ -858,8 +879,45 @@
     });
   });
 
+  // Current year
   document.getElementById("year").textContent =
     new Date().getFullYear();
+
+  // Update account links when a user is signed in
+  function updateAccountLinks(session) {
+    const loggedIn = Boolean(session);
+
+    document.querySelectorAll("[data-auth-link]").forEach(function(link) {
+      if (loggedIn) {
+        link.href = "dashboard.html";
+        link.textContent = "Dashboard";
+      } else {
+        if (link.classList.contains("btn-outline") ||
+            link.textContent.trim() === "Dashboard") {
+          link.href = "login.html";
+          link.textContent = "Log in";
+        } else {
+          link.href = "signup.html";
+        }
+      }
+    });
+  }
+
+  // Check the existing Supabase login session
+  const { data, error } = await supabase.auth.getSession();
+
+  if (error) {
+    console.error("BizPilot session check failed:", error.message);
+  } else {
+    updateAccountLinks(data.session);
+  }
+
+  // Keep homepage links updated when login status changes
+  supabase.auth.onAuthStateChange(function(event, session) {
+    updateAccountLinks(session);
+  });
+
+  console.log("BizPilot Supabase client initialised.");
 </script>
 
 </body>
