@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="Create your BizPilot account and organise your business.">
+  <title>Create Account | BizPilot</title>
+
+  <style>
+    :root {
+      --navy: #10243b;
+      --green: #16a36a;
+      --light: #f4f8fb;
+      --text: #26384a;
+      --muted: #718096;
+      --white: #ffffff;
+      --border: #dce5ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: white;
+      padding: 19px 6%;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05);
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 45px 18px;
+    }
+
+    .signup-card {
+      width: 100%;
+      max-width: 510px;
+      background: white;
+      padding: 38px;
+      border-radius: 15px;
+      box-shadow: 0 12px 40px rgba(16,36,59,.08);
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .heading h1 {
+      color: var(--navy);
+      font-size: 29px;
+      margin-bottom: 9px;
+    }
+
+    .heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      font-size: 14px;
+      background: white;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(22,163,106,.10);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: .2s;
+    }
+
+    .submit-btn:hover {
+      background: #108657;
+    }
+
+    .submit-btn:disabled {
+      opacity: .65;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      padding: 13px;
+      border-radius: 7px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .message.success {
+      display: block;
+      color: #126b45;
+      background: #e9f8f1;
+      border: 1px solid #bcebd4;
+    }
+
+    .message.error {
+      display: block;
+      color: #a52828;
+      background: #fff0f0;
+      border: 1px solid #f2cccc;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 23px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .security-note {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 550px) {
+      .signup-card {
+        padding: 27px 21px;
+      }
+
+      .heading h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">Biz<span>Pilot</span></a>
+</header>
+
+<main>
+  <div class="signup-card">
+
+    <div class="heading">
+      <h1>Create your account</h1>
+      <p>Start organising your business with BizPilot.</p>
+    </div>
+
+    <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+    <form id="signupForm">
+
+      <div class="form-group">
+        <label for="fullName">Full name</label>
+        <input
+          type="text"
+          id="fullName"
+          name="fullName"
+          placeholder="Enter your full name"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="businessName">Business name</label>
+        <input
+          type="text"
+          id="businessName"
+          name="businessName"
+          placeholder="Enter your business name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="businessType">Business type</label>
+        <select id="businessType" name="businessType" required>
+          <option value="">Select your business type</option>
+          <option value="Retail Shop">Retail Shop</option>
+          <option value="Wholesale">Wholesale</option>
+          <option value="Restaurant">Restaurant</option>
+          <option value="Salon">Salon</option>
+          <option value="Fashion Store">Fashion Store</option>
+          <option value="Online Store">Online Store</option>
+          <option value="Service Provider">Service Provider</option>
+          <option value="Other">Other Business</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Create a password (at least 8 characters)"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Enter your password again"
+          minlength="8"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        Create Account
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      Already have an account?
+      <a href="login.html">Log in</a>
+    </div>
+
+    <div class="security-note">
+      Your account information is protected by Supabase authentication.
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> BizPilot. All rights reserved.
+</footer>
+
+<script type="module">
+  import { createClient } from
+    "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL =
+    "https://pihztognvxbfurkomkwe.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_xIbWF1kL_lwGbON3lKXFPw_7kDO1bcb";
+
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  const form = document.getElementById("signupForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const message = document.getElementById("message");
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  function showMessage(text, type) {
+    message.textContent = text;
+    message.className = "message " + type;
+  }
+
+  function setLoading(loading) {
+    submitBtn.disabled = loading;
+    submitBtn.textContent = loading
+      ? "Creating your account..."
+      : "Create Account";
+  }
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.className = "message";
+    message.textContent = "";
+
+    const fullName =
+      document.getElementById("fullName").value.trim();
+
+    const businessName =
+      document.getElementById("businessName").value.trim();
+
+    const businessType =
+      document.getElementById("businessType").value;
+
+    const email =
+      document.getElementById("email").value.trim().toLowerCase();
+
+    const password =
+      document.getElementById("password").value;
+
+    const confirmPassword =
+      document.getElementById("confirmPassword").value;
+
+    if (!fullName || !businessName || !businessType || !email) {
+      showMessage("Please complete all the fields.", "error");
+      return;
+    }
+
+    if (password.length < 8) {
+      showMessage(
+        "Your password must contain at least 8 characters.",
+        "error"
+      );
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      showMessage("Your passwords do not match.", "error");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      // Create the Supabase authentication account.
+      const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            full_name: fullName,
+            business_name: businessName,
+            business_type: businessType
+          }
+        }
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      if (!data.user) {
+        throw new Error(
+          "Your account could not be created. Please try again."
+        );
+      }
+
+      // Keep business details temporarily so the login
+      // process can complete setup if email confirmation is required.
+      const pendingBusiness = {
+        name: businessName,
+        type: businessType,
+        email: email
+      };
+
+      try {
+        localStorage.setItem(
+          "bizpilot_pending_business",
+          JSON.stringify(pendingBusiness)
+        );
+      } catch (storageError) {
+        console.warn(
+          "Could not save temporary business details:",
+          storageError
+        );
+      }
+
+      // If Supabase immediately provides a session,
+      // create the business record now.
+      if (data.session) {
+        const { error: businessError } = await supabase
+          .from("businesses")
+          .insert({
+            owner_id: data.user.id,
+            name: businessName,
+            type: businessType,
+            email: email
+          });
+
+        if (businessError) {
+          showMessage(
+            "Your account was created, but business setup could not be completed: " +
+            businessError.message +
+            ". Please contact support before trying to create another account.",
+            "error"
+          );
+          return;
+        }
+
+        localStorage.removeItem("bizpilot_pending_business");
+
+        showMessage(
+          "Your BizPilot account and business have been created successfully. Taking you to your dashboard...",
+          "success"
+        );
+
+        window.location.href = "dashboard.html";
+        return;
+      }
+
+      // If email confirmation is enabled, the session
+      // will be created after the user confirms their email.
+      showMessage(
+        "Your account has been created. Please check your email and confirm your address. After confirmation, log in to continue setting up your business.",
+        "success"
+      );
+
+      form.reset();
+
+    } catch (error) {
+      console.error("BizPilot registration error:", error);
+
+      showMessage(
+        error.message || "Something went wrong. Please try again.",
+        "error"
+      );
+
+    } finally {
+      setLoading(false);
+    }
+  });
+</script>
+
+</body>
+</html>
