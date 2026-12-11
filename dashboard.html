@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>Dashboard | BizPilot</title>
+  <meta name="description" content="Manage your business with BizPilot.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #172b4d;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 245px;
+      background: #102a43;
+      color: white;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 42px;
+      padding-left: 10px;
+    }
+
+    .brand span {
+      color: #35c69a;
+    }
+
+    .nav-label {
+      color: #9fb3c8;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin: 12px 10px;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 13px 12px;
+      margin-bottom: 5px;
+      color: #d9e5f1;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .nav-link.active {
+      background: #1d4567;
+      color: white;
+    }
+
+    .nav-link:hover {
+      background: #1d4567;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid #29465f;
+      padding-top: 20px;
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 35px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .topbar h1 {
+      font-size: 25px;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: #718096;
+      font-size: 13px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      background: #d9f5eb;
+      color: #087f5b;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: bold;
+    }
+
+    .business-card {
+      background: linear-gradient(120deg, #102a43, #1d5274);
+      color: white;
+      padding: 27px;
+      border-radius: 14px;
+      margin-bottom: 30px;
+    }
+
+    .business-card small {
+      color: #c5d9e8;
+      font-size: 12px;
+    }
+
+    .business-card h2 {
+      margin: 10px 0;
+      font-size: 24px;
+    }
+
+    .business-type {
+      display: inline-block;
+      padding: 7px 12px;
+      background: rgba(255,255,255,.13);
+      border-radius: 20px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin-bottom: 17px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      border: 1px solid #e7edf4;
+    }
+
+    .stat-card p {
+      color: #718096;
+      font-size: 13px;
+      margin-bottom: 13px;
+    }
+
+    .stat-card h3 {
+      font-size: 27px;
+      color: #102a43;
+    }
+
+    .stat-icon {
+      font-size: 21px;
+      margin-bottom: 13px;
+    }
+
+    .workspace {
+      background: white;
+      border: 1px solid #e7edf4;
+      border-radius: 12px;
+      padding: 23px;
+      margin-bottom: 25px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .module {
+      border: 1px solid #e7edf4;
+      border-radius: 10px;
+      padding: 17px;
+    }
+
+    .module h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .module p {
+      color: #718096;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .module-status {
+      display: inline-block;
+      margin-top: 13px;
+      padding: 5px 9px;
+      background: #f1f5f9;
+      color: #64748b;
+      border-radius: 20px;
+      font-size: 11px;
+    }
+
+    .notice {
+      padding: 14px;
+      background: #eff6ff;
+      color: #24527a;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      display: none;
+      font-size: 13px;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #b42318;
+    }
+
+    .loading {
+      color: #718096;
+      font-size: 14px;
+      margin: 20px 0;
+    }
+
+    .logout {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #54718b;
+      border-radius: 8px;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .logout:hover {
+      background: #1d4567;
+    }
+
+    footer {
+      color: #8795a5;
+      font-size: 12px;
+      padding: 20px 0;
+    }
+
+    @media (max-width: 1000px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .workspace-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 17px;
+      }
+
+      .brand {
+        margin-bottom: 15px;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .nav-link {
+        padding: 9px 11px;
+        font-size: 12px;
+        margin: 0;
+      }
+
+      .sidebar-bottom {
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+
+      .logout {
+        padding: 9px;
+      }
+
+      .main {
+        padding: 22px 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .topbar h1 {
+        font-size: 21px;
+      }
+
+      .stats {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 16px;
+      }
+
+      .stat-card h3 {
+        font-size: 23px;
+      }
+
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+
+    <div class="brand">Biz<span>Pilot</span></div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <nav>
+      <a href="#overview" class="nav-link active">▦ Overview</a>
+      <a href="#workspace" class="nav-link">▣ Products & Inventory</a>
+      <a href="#workspace" class="nav-link">♙ Customers</a>
+      <a href="#workspace" class="nav-link">↗ Sales</a>
+      <a href="#workspace" class="nav-link">▤ Expenses</a>
+      <a href="#workspace" class="nav-link">▧ Invoices</a>
+      <a href="#workspace" class="nav-link">▥ Reports</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="logout" id="logoutBtn">Log out</button>
+    </div>
+
+  </aside>
+
+  <main class="main" id="overview">
+
+    <div class="topbar">
+      <div>
+        <h1>Business Overview</h1>
+        <p class="muted">Welcome to your BizPilot workspace.</p>
+      </div>
+
+      <div class="user-info">
+        <div>
+          <strong id="userName">Loading...</strong>
+          <p class="muted" id="userEmail"></p>
+        </div>
+        <div class="avatar" id="avatar">B</div>
+      </div>
+    </div>
+
+    <div id="errorMessage" class="message"></div>
+
+    <div class="business-card">
+      <small>YOUR BUSINESS</small>
+      <h2 id="businessName">Loading business...</h2>
+      <p id="businessDescription">Retrieving your business information.</p>
+      <span class="business-type" id="businessType">Loading...</span>
+    </div>
+
+    <h2 class="section-title">Business Summary</h2>
+
+    <div class="stats">
+
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <p>Total Products</p>
+        <h3 id="productCount">—</h3>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <p>Total Customers</p>
+        <h3 id="customerCount">—</h3>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🛒</div>
+        <p>Total Sales Records</p>
+        <h3 id="salesCount">—</h3>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">💳</div>
+        <p>Total Expense Records</p>
+        <h3 id="expenseCount">—</h3>
+      </div>
+
+    </div>
+
+    <section class="workspace" id="workspace">
+
+      <h2 class="section-title">Your Business Tools</h2>
+
+      <div class="notice">
+        Your business workspace is connected. We are building the individual
+        management tools step by step. Features will become available as
+        they are completed.
+      </div>
+
+      <div class="workspace-grid">
+
+        <div class="module">
+          <h3>📦 Products & Inventory</h3>
+          <p>Organise your products and keep track of inventory.</p>
+          <span class="module-status">Setup in progress</span>
+        </div>
+
+        <div class="module">
+          <h3>👥 Customer Management</h3>
+          <p>Keep your customer information organised.</p>
+          <span class="module-status">Setup in progress</span>
+        </div>
+
+        <div class="module">
+          <h3>🛒 Sales Management</h3>
+          <p>Record and manage your business sales.</p>
+          <span class="module-status">Setup in progress</span>
+        </div>
+
+        <div class="module">
+          <h3>💳 Expense Tracking</h3>
+          <p>Organise and monitor your business expenses.</p>
+          <span class="module-status">Setup in progress</span>
+        </div>
+
+        <div class="module">
+          <h3>📄 Invoices</h3>
+          <p>Manage invoices and customer billing.</p>
+          <span class="module-status">Setup in progress</span>
+        </div>
+
+        <div class="module">
+          <h3>📊 Business Reports</h3>
+          <p>Review business activity and performance.</p>
+          <span class="module-status">Setup in progress</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      © <span id="year"></span> BizPilot. All rights reserved.
+    </footer>
+
+  </main>
+
+</div>
+
+<script type="module">
+  import { createClient } from
+    "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL =
+    "https://pihztognvxbfurkomkwe.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_xIbWF1kL_lwGbON3lKXFPw_7kDO1bcb";
+
+  const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const $ = (id) => document.getElementById(id);
+
+  $("year").textContent = new Date().getFullYear();
+
+  function showError(message) {
+    const box = $("errorMessage");
+    box.textContent = message;
+    box.className = "message error";
+  }
+
+  async function loadDashboard() {
+
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabase.auth.getSession();
+
+    if (sessionError || !session) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    const user = session.user;
+
+    const metadata = user.user_metadata || {};
+
+    const fullName =
+      metadata.full_name ||
+      user.email?.split("@")[0] ||
+      "Business Owner";
+
+    $("userName").textContent = fullName;
+    $("userEmail").textContent = user.email || "";
+
+    $("avatar").textContent =
+      fullName.charAt(0).toUpperCase();
+
+    const {
+      data: business,
+      error: businessError
+    } = await supabase
+      .from("businesses")
+      .select("id, name, type, currency")
+      .eq("owner_id", user.id)
+      .limit(1)
+      .maybeSingle();
+
+    if (businessError) {
+      showError(
+        "We could not load your business information. Please refresh the page or contact support."
+      );
+      return;
+    }
+
+    if (!business) {
+      showError(
+        "No business profile was found for this account. Please log out and sign in again. If the problem continues, contact support."
+      );
+      $("businessName").textContent = "Business not found";
+      $("businessDescription").textContent =
+        "Your business profile needs to be set up.";
+      $("businessType").textContent = "Not available";
+      return;
+    }
+
+    $("businessName").textContent = business.name;
+    $("businessDescription").textContent =
+      "Your business workspace is ready.";
+    $("businessType").textContent =
+      business.type || "Business";
+
+    const businessId = business.id;
+
+    const countRecords = async (table) => {
+      const { count, error } = await supabase
+        .from(table)
+        .select("*", { count: "exact", head: true })
+        .eq("business_id", businessId);
+
+      if (error) {
+        console.error("Could not load " + table, error);
+        return "—";
+      }
+
+      return count ?? 0;
+    };
+
+    const [
+      products,
+      customers,
+      sales,
+      expenses
+    ] = await Promise.all([
+      countRecords("products"),
+      countRecords("customers"),
+      countRecords("sales"),
+      countRecords("expenses")
+    ]);
+
+    $("productCount").textContent = products;
+    $("customerCount").textContent = customers;
+    $("salesCount").textContent = sales;
+    $("expenseCount").textContent = expenses;
+  }
+
+  $("logoutBtn").addEventListener("click", async () => {
+    $("logoutBtn").disabled = true;
+    $("logoutBtn").textContent = "Logging out...";
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      showError("Unable to log out. Please try again.");
+      $("logoutBtn").disabled = false;
+      $("logoutBtn").textContent = "Log out";
+      return;
+    }
+
+    window.location.replace("login.html");
+  });
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT" || !session) {
+      window.location.replace("login.html");
+    }
+  });
+
+  loadDashboard();
+</script>
+
+</body>
+</html>
