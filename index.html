@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BizPilot is building simple business management tools to help small businesses manage sales, inventory, customers and expenses.">
+  <meta name="description" content="BizPilot helps small businesses organise sales, inventory, customers and expenses in one place.">
   <meta name="theme-color" content="#10243b">
   <title>BizPilot | Take Control of Your Business</title>
 
@@ -496,7 +496,7 @@
 <header>
   <div class="container">
     <nav>
-      <a href="#" class="logo">Biz<span>Pilot</span></a>
+      <a href="index.html" class="logo">Biz<span>Pilot</span></a>
 
       <div class="nav-links" id="navLinks">
         <a href="#features">Features</a>
@@ -509,7 +509,8 @@
       <div class="nav-actions">
         <a href="login.html" class="btn btn-outline">Log in</a>
         <a href="signup.html" class="btn btn-primary">Get started</a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <button class="menu-toggle" id="menuToggle"
+          aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </nav>
   </div>
@@ -596,7 +597,7 @@
       <div class="section-heading">
         <small>Business tools</small>
         <h2>Everything in one organised platform</h2>
-        <p>BizPilot is being developed to bring essential business management tools together in one place.</p>
+        <p>BizPilot brings essential business management tools together in one place.</p>
       </div>
 
       <div class="feature-grid">
@@ -697,7 +698,7 @@
       <div class="section-heading">
         <small>Subscription plans</small>
         <h2>Flexible plans for growing businesses</h2>
-        <p>Choose a subscription level that suits your business needs.</p>
+        <p>Our planned subscription levels are designed for different business needs.</p>
       </div>
 
       <div class="pricing-grid">
@@ -768,12 +769,12 @@
 
         <details>
           <summary>What is BizPilot?</summary>
-          <p>BizPilot is a business management platform being developed to help small businesses organise sales, inventory, customers, expenses and other operations.</p>
+          <p>BizPilot is a business management platform designed to help small businesses organise sales, inventory, customers, expenses and other operations.</p>
         </details>
 
         <details>
           <summary>Which businesses is BizPilot designed for?</summary>
-          <p>BizPilot is being designed for retail shops, wholesalers, restaurants, salons, online stores, service providers and other small businesses.</p>
+          <p>BizPilot is designed for retail shops, wholesalers, restaurants, salons, online stores, service providers and other small businesses.</p>
         </details>
 
         <details>
@@ -839,12 +840,21 @@
   const navLinks = document.getElementById("navLinks");
 
   menuToggle.addEventListener("click", function() {
-    navLinks.classList.toggle("open");
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close menu" : "Open menu"
+    );
+    menuToggle.textContent = isOpen ? "×" : "☰";
   });
 
   document.querySelectorAll(".nav-links a").forEach(function(link) {
     link.addEventListener("click", function() {
       navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+      menuToggle.textContent = "☰";
     });
   });
 
